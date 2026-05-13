@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeRx Peptide Lookup — Chrome Extension for Peptide Reference</title>
+<meta name="description" content="Free Chrome extension to look up 21 research peptides by name or benefit. Mechanism of action, dosing range, administration route, synergistic pairings, and research links. Built by PeRx.">
+<link rel="canonical" href="https://lienup.github.io/perx-peptide-lookup/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="PeRx Peptide Lookup — Chrome Extension">
+<meta property="og:description" content="Free Chrome extension. Look up 21 research peptides by name or benefit — mechanism, dosing, route, pairings, and references.">
+<meta property="og:url" content="https://lienup.github.io/perx-peptide-lookup/">
+<meta property="og:site_name" content="PeRx">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PeRx Peptide Lookup — Chrome Extension">
+<meta name="twitter:description" content="Look up 21 research peptides by name or benefit. Mechanism, dosing, route, pairings, references.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PeRx Peptide Lookup",
+  "operatingSystem": "Chrome",
+  "applicationCategory": "BrowserApplication",
+  "url": "https://chromewebstore.google.com/detail/perx-peptide-lookup/fnbkmnpmofafoonnlbclbfokiieincgf",
+  "downloadUrl": "https://chromewebstore.google.com/detail/perx-peptide-lookup/fnbkmnpmofafoonnlbclbfokiieincgf",
+  "publisher": {
+    "@type": "Organization",
+    "name": "PeRx",
+    "url": "https://perxpeptides.com",
+    "sameAs": [
+      "https://chromewebstore.google.com/detail/perx-peptide-lookup/fnbkmnpmofafoonnlbclbfokiieincgf"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the PeRx Peptide Lookup extension do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a Chrome extension that lets you search 21 research peptides by name or by benefit keyword (such as \"fat loss\" or \"recovery\"). Each result includes mechanism of action, typical dosing range, administration route and vial concentration, synergistic pairings, documented benefits, and research links."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the extension free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The extension is free to install from the Chrome Web Store."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who built it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It was built by the team at PeRx, a telehealth platform that ships pharmaceutical-grade, ready-to-use peptide therapies prescribed through a licensed provider."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which peptides are covered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The reference set spans tissue repair, growth hormone optimization, metabolic function, sleep, cognition, immune support, and longevity — including widely studied research peptides as well as common combination protocols."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the extension prescribe or sell anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The extension is educational only. To access prescribed peptide therapy, visit perxpeptides.com and complete the health assessment for provider review."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --purple: #5C55C1;
+    --cream: #FBFBFD;
+    --lavender: #ECECFF;
+    --ink: #1a1a2e;
+    --muted: #5a5a72;
+    --border: #e6e6ee;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--purple); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header.site {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: #fff;
+  }
+  header.site .container {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-weight: 700; font-size: 18px; color: var(--ink); }
+  .brand a { color: var(--ink); }
+  nav.top a { margin-left: 20px; color: var(--muted); font-size: 15px; }
+  nav.top a:hover { color: var(--purple); }
+  .hero { padding: 64px 0 40px; }
+  .hero h1 {
+    font-size: 40px; line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em;
+  }
+  .hero p.lede {
+    font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 620px;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 8px;
+    font-weight: 600; font-size: 16px; text-decoration: none;
+  }
+  .btn-primary { background: var(--purple); color: #fff; }
+  .btn-primary:hover { background: #4a44a8; text-decoration: none; }
+  .btn-secondary { background: var(--lavender); color: var(--purple); }
+  .btn-secondary:hover { background: #ddd9ff; text-decoration: none; }
+  section { padding: 32px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  h2 { font-size: 26px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  h3 { font-size: 18px; margin: 24px 0 8px; }
+  ul.coverage { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  ul.coverage li { padding-left: 18px; position: relative; color: var(--muted); }
+  ul.coverage li::before { content: "•"; position: absolute; left: 0; color: var(--purple); font-weight: 700; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin-bottom: 10px; }
+  .faq { margin-top: 16px; }
+  .faq details {
+    border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px;
+    margin-bottom: 10px; background: #fff;
+  }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq details[open] summary { margin-bottom: 8px; }
+  footer.site {
+    padding: 40px 0 60px; margin-top: 32px;
+    border-top: 1px solid var(--border); background: #fff;
+    font-size: 14px; color: var(--muted);
+  }
+  footer.site h4 { color: var(--ink); margin: 0 0 10px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; }
+  footer.site .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-bottom: 24px; }
+  footer.site ul { list-style: none; padding: 0; margin: 0; }
+  footer.site ul li { margin-bottom: 6px; }
+  footer.site .legal { padding-top: 20px; border-top: 1px solid var(--border); }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    ul.coverage { grid-template-columns: 1fr; }
+    footer.site .cols { grid-template-columns: 1fr; }
+    nav.top a { margin-left: 12px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="container">
+    <div class="brand"><a href="https://perxpeptides.com">PeRx</a></div>
+    <nav class="top">
+      <a href="https://perxpeptides.com/peptides">Peptides</a>
+      <a href="https://perxpeptides.com/blog">Guides</a>
+      <a href="https://perxpeptides.com">Get Started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <h1>PeRx Peptide Lookup</h1>
+    <p class="lede">A free Chrome extension for quick reference on 21 research peptides. Search by name or benefit and get mechanism, dosing range, administration route, synergistic pairings, and research links — without leaving your current tab.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/perx-peptide-lookup/fnbkmnpmofafoonnlbclbfokiieincgf" rel="noopener">Add to Chrome — Free</a>
+      <a class="btn btn-secondary" href="https://perxpeptides.com">Visit PeRx</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>What it does</h2>
+    <p>Click the extension icon, type a peptide name (e.g. <em>BPC-157</em>) or a benefit keyword (e.g. <em>fat loss</em>, <em>recovery</em>, <em>sleep</em>), and the extension surfaces matching reference cards from the PeRx knowledge base.</p>
+    <p>Each card includes:</p>
+    <ul>
+      <li>Mechanism of action — the receptor or pathway the peptide acts on</li>
+      <li>Typical dosing range used in research</li>
+      <li>Administration route and vial concentration</li>
+      <li>Documented benefits and common use cases</li>
+      <li>Synergistic pairings with other peptides</li>
+      <li>Research links to primary literature</li>
+    </ul>
+    <p>The extension is built for clinicians, researchers, and patients who want a single-shortcut reference rather than ten browser tabs.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Categories covered</h2>
+    <p>The reference set spans the most-studied research peptides across the following categories:</p>
+    <ul class="coverage">
+      <li>Tissue repair and recovery</li>
+      <li>Growth hormone optimization</li>
+      <li>Metabolic function and weight regulation</li>
+      <li>Sleep and circadian support</li>
+      <li>Cognition and focus</li>
+      <li>Immune support</li>
+      <li>Longevity and cellular repair</li>
+      <li>Common combination protocols</li>
+    </ul>
+    <p>For full clinical write-ups, browse the <a href="https://perxpeptides.com/peptides">PeRx peptide catalog</a> or the long-form <a href="https://perxpeptides.com/blog">peptide guide library</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>How to use</h2>
+    <ol class="steps">
+      <li><strong>Install</strong> the extension from the <a href="https://chromewebstore.google.com/detail/perx-peptide-lookup/fnbkmnpmofafoonnlbclbfokiieincgf" rel="noopener">Chrome Web Store</a>.</li>
+      <li><strong>Pin it</strong> to your toolbar for one-click access.</li>
+      <li><strong>Search</strong> by peptide name or benefit keyword. Click a result for the full reference card.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is the extension free?</summary>
+        <p>Yes. The extension is free to install and use from the Chrome Web Store.</p>
+      </details>
+      <details>
+        <summary>Does the extension prescribe or sell anything?</summary>
+        <p>No. It is an educational reference tool only. To access prescribed peptide therapy through a licensed provider, visit <a href="https://perxpeptides.com">perxpeptides.com</a> and complete the health assessment.</p>
+      </details>
+      <details>
+        <summary>Who built it?</summary>
+        <p>It was built by the team at <a href="https://perxpeptides.com">PeRx</a>, a telehealth platform that ships pharmaceutical-grade, ready-to-use peptide therapies prescribed by a licensed provider.</p>
+      </details>
+      <details>
+        <summary>Does the extension collect personal data?</summary>
+        <p>No. All searches run locally in your browser. The extension does not require an account and does not transmit search queries to PeRx servers.</p>
+      </details>
+      <details>
+        <summary>How do I report a problem or request a peptide be added?</summary>
+        <p>Use the <a href="https://www.perxpeptides.com/contact">PeRx contact page</a>. We update the reference set regularly.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>About PeRx</h2>
+    <p><a href="https://perxpeptides.com">PeRx</a> is a telehealth platform for prescribed peptide therapy. Patients complete a clinical health assessment, a licensed provider reviews their case and prescribes the appropriate protocol, and pharmaceutical-grade, fully reconstituted vials ship to the door. Browse the <a href="https://perxpeptides.com/peptides">full peptide catalog</a> or read the <a href="https://perxpeptides.com/blog">guide library</a> to learn more.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>PeRx</h4>
+        <ul>
+          <li><a href="https://perxpeptides.com">Home</a></li>
+          <li><a href="https://perxpeptides.com/peptides">Peptide Catalog</a></li>
+          <li><a href="https://perxpeptides.com/blog">Guides</a></li>
+          <li><a href="https://www.perxpeptides.com/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Extension</h4>
+        <ul>
+          <li><a href="https://chromewebstore.google.com/detail/perx-peptide-lookup/fnbkmnpmofafoonnlbclbfokiieincgf" rel="noopener">Chrome Web Store</a></li>
+          <li><a href="#">Documentation (this page)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://perxpeptides.com/privacy">Privacy</a></li>
+          <li><a href="https://perxpeptides.com/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      &copy; <span id="y"></span> PeRx. Educational reference only. Peptide therapy through PeRx requires a licensed provider review at <a href="https://perxpeptides.com">perxpeptides.com</a>.
+    </div>
+  </div>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</footer>
+
+</body>
+</html>
